@@ -1,5 +1,70 @@
 # Configuration DNS pour capitune.com
 
+## 🚀 Configuration DNS GoDaddy - CAPITUNE (Mise à jour Railway)
+
+### URLs de Production
+- **Frontend** : `https://capitune.com` (Firebase Hosting)
+- **Backend** : `https://api.capitune.com` → `capituneapp-production.up.railway.app`
+
+---
+
+## 1. Configuration Backend Railway (API)
+
+### Sur GoDaddy DNS :
+
+| Type | Nom | Valeur | TTL |
+|------|-----|--------|-----|
+| CNAME | api | `capituneapp-production.up.railway.app` | 600 |
+
+**⚠️ Important** : Ne mettez PAS `https://` dans la valeur CNAME.
+
+### Sur Railway Dashboard :
+
+1. Allez dans **Settings** → **Domains**
+2. Cliquez **+ Custom Domain**
+3. Entrez : `api.capitune.com`
+4. Railway vérifiera le DNS CNAME (attendez 10-30 min)
+5. SSL automatique via Let's Encrypt
+
+---
+
+## 2. Configuration Frontend Firebase (Site principal)
+
+### Obtenir les IP Firebase :
+
+```bash
+cd frontend
+firebase hosting:channel:deploy production
+```
+
+Firebase vous donnera 2 IP addresses (exemple) :
+- `151.101.1.195`
+- `151.101.65.195`
+
+### Sur GoDaddy DNS :
+
+| Type | Nom | Valeur | TTL |
+|------|-----|--------|-----|
+| A | @ | `151.101.1.195` | 600 |
+| A | @ | `151.101.65.195` | 600 |
+| CNAME | www | `capitune.com` | 600 |
+
+---
+
+## 3. Vérification
+
+### Tester le Backend :
+```bash
+curl https://api.capitune.com/api/health
+```
+
+### Tester le Frontend :
+```bash
+curl https://capitune.com
+```
+
+---
+
 ## Guide de configuration DNS au registrar (GoDaddy, Namecheap, etc.)
 
 ### 1. ENREGISTREMENTS DNS À AJOUTER
